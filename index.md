@@ -11,5 +11,5 @@ I am a Data Scientist with an M.S. in Applied Data Science and Analytics and exp
 
 ### Contact Me
 
-* **Email:** [you@example.com](mailto:you@example.com)
-* **LinkedIn:** [linkedin.com/in/your-profile](https://www.linkedin.com/in/your-profile/)
+* **Email:** [coteng7@outlook.com](mailto:coteng7@outlook.com)
+* **LinkedIn:** [linkedin.com/in/charlesa-oteng](https://www.linkedin.com/in/charlesa-oteng/)
