@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Charles Oteng | Resume</title>
+  <meta name="description" content="Resume of Charles Oteng, healthcare data analyst and MS candidate in Applied Data Science and Analytics at Howard University.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #17223B;
+      --ink: #1F2937;
+      --muted: #6B7280;
+      --line: #E3DDD2;
+      --cream: #FAF7F2;
+      --card: #FFFFFF;
+      --accent: #7B4EA3;
+      --blue: #4682B4;
+      --teal: #1B9E77;
+      --amber: #E69F00;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Top bar */
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      position: sticky; top: 0; z-index: 10;
+    }
+    .topbar-inner {
+      max-width: 960px; margin: 0 auto; padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .topbar a { color: #fff; }
+    .brand { font-family: "Archivo Black", sans-serif; letter-spacing: .5px; }
+    .topnav { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; }
+    .topnav a { color: #C9D4EA; }
+    .topnav a:hover, .topnav a[aria-current="page"] { color: #fff; text-decoration: none; }
+
+    /* Header */
+    header.hero {
+      max-width: 960px; margin: 0 auto; padding: 48px 24px 24px;
+    }
+    .hero h1 {
+      font-family: "Archivo Black", sans-serif;
+      color: var(--navy);
+      font-size: clamp(34px, 6vw, 52px);
+      line-height: 1.05; margin: 0 0 8px;
+    }
+    .hero .role { font-size: clamp(17px, 2.4vw, 20px); color: var(--muted); margin: 0 0 20px; }
+    .contact { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 0; list-style: none; }
+    .contact a {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 999px;
+      padding: 7px 14px; font-size: 14px; color: var(--navy); font-weight: 500;
+    }
+    .contact a:hover { border-color: var(--accent); text-decoration: none; }
+    .contact svg { width: 16px; height: 16px; fill: currentColor; }
+
+    main { max-width: 960px; margin: 0 auto; padding: 0 24px 48px; }
+    section {
+      background: var(--card); border-radius: 16px; padding: 28px 32px; margin-top: 20px;
+      box-shadow: 0 4px 16px rgba(23, 34, 59, .06);
+    }
+    h2 {
+      font-family: "Archivo Black", sans-serif; color: var(--navy);
+      font-size: 20px; margin: 0 0 16px; padding-bottom: 10px;
+      border-bottom: 2px solid var(--line);
+      display: flex; align-items: center; gap: 10px;
+    }
+    h2::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--accent); }
+    .summary p { margin: 0; font-size: 17px; }
+
+    .entry { padding: 14px 0; border-bottom: 1px solid #F1ECE3; }
+    .entry:last-child { border-bottom: 0; padding-bottom: 0; }
+    .entry:first-of-type { padding-top: 0; }
+    .entry-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+    .entry h3 { margin: 0; font-size: 17px; color: var(--navy); }
+    .when { font-size: 14px; color: var(--muted); white-space: nowrap; font-weight: 500; }
+    .where { margin: 2px 0 8px; color: var(--muted); font-style: italic; font-size: 15px; }
+    .entry ul { margin: 6px 0 0; padding-left: 20px; }
+    .entry li { margin: 4px 0; }
+
+    .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px 24px; }
+    .skill-group h3 { font-size: 13px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; list-style: none; }
+    .tags li { background: #F3EEF8; color: #4A2D66; border-radius: 6px; padding: 3px 10px; font-size: 14px; }
+
+    .projects { display: grid; gap: 16px; }
+    .project { border: 1px solid var(--line); border-left: 5px solid var(--accent); border-radius: 12px; padding: 18px 20px; }
+    .project:nth-child(2) { border-left-color: var(--blue); }
+    .project:nth-child(3) { border-left-color: var(--teal); }
+    .project h3 { margin: 0 0 4px; font-size: 17px; color: var(--navy); }
+    .project .stack { margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+    .project p { margin: 0 0 10px; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .links a {
+      font-size: 14px; font-weight: 500; border: 1px solid var(--accent); border-radius: 8px;
+      padding: 5px 12px; color: var(--accent);
+    }
+    .links a:hover { background: var(--accent); color: #fff; text-decoration: none; }
+
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0 32px; }
+    .plain { margin: 0; padding-left: 20px; }
+    .plain li { margin: 4px 0; }
+
+    footer { text-align: center; color: var(--muted); font-size: 13px; padding: 8px 24px 40px; }
+
+    @media (max-width: 600px) {
+      .topbar-inner { padding: 10px 16px; }
+      .topbar-inner { flex-direction: column; align-items: flex-start; gap: 4px; }
+      .topnav { gap: 14px; font-size: 13px; }
+      header.hero { padding: 32px 16px 16px; }
+      main { padding: 0 12px 32px; }
+      section { padding: 22px 18px; border-radius: 12px; }
+      .when { white-space: normal; }
+    }
+    @media print {
+      body { background: #fff; }
+      .topbar, footer, .no-print { display: none; }
+      section { box-shadow: none; border: 1px solid var(--line); break-inside: avoid; }
+      a { color: var(--ink); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">Charles Oteng</a>
+      <nav class="topnav" aria-label="Site">
+        <a href="./">Home</a>
+        <a href="resume.html" aria-current="page">Resume</a>
+        <a href="#projects">Projects</a>
+        <a href="mailto:coteng7@outlook.com">Contact</a>
+      </nav>
+    </div>
+  </div>
+
+  <header class="hero">
+    <h1>Charles Oteng</h1>
+    <p class="role">Healthcare Data Analyst · MS Candidate, Applied Data Science &amp; Analytics</p>
+    <ul class="contact">
+      <li><a href="mailto:coteng7@outlook.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2V5zm2 2v.5l8 5 8-5V7H4zm16 2.8-8 5-8-5V17h16V9.8z"/></svg>
+        coteng7@outlook.com</a></li>
+      <li><a href="https://www.linkedin.com/in/charlesa-oteng" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21h-4V9z"/></svg>
+        LinkedIn</a></li>
+      <li><a href="https://github.com/CharlesOteng" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>
+        GitHub</a></li>
+      <li><a href="https://public.tableau.com/app/profile/charles.oteng" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 2h2v4h4v2h-4v4h-2V8H7V6h4V2zm-6 9h1.5v2.5H9V15H6.5v2.5H5V15H2.5v-1.5H5V11zm12 0h1.5v2.5H21V15h-2.5v2.5H17V15h-2.5v-1.5H17V11zm-6 5h2v2.5h2.5v1.5H13V22h-2v-2H8.5v-1.5H11V16z"/></svg>
+        Tableau Public</a></li>
+    </ul>
+  </header>
+
+  <main>
+
+    <section class="summary" aria-labelledby="summary-h">
+      <h2 id="summary-h">Summary</h2>
+      <p>Healthcare data analyst and Medical Laboratory Scientist (ASCP) with 6+ years of experience turning clinical and operational data into decisions, using SQL, Python, R and Tableau. Currently completing an MS in Applied Data Science and Analytics, with applied work in causal machine learning, predictive modeling and geospatial analysis of Medicare data.</p>
+    </section>
+
+    <section aria-labelledby="edu-h">
+      <h2 id="edu-h">Education</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <h3>M.S., Applied Data Science and Analytics</h3>
+          <span class="when">Expected December 2026</span>
+        </div>
+        <p class="where">Howard University · Washington, DC</p>
+        <ul>
+          <li>Coursework in machine learning, causal inference, predictive analytics, data visualization and GIS.</li>
+          <li>Capstone: causal machine learning analysis of Medicare Part D drug spending, 2019–2023.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-head">
+          <h3>B.S., Medical Laboratory Technology</h3>
+          <span class="when">May 2020</span>
+        </div>
+        <p class="where">The Ohio State University · Columbus, OH</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="skills-h">
+      <h2 id="skills-h">Technical Skills</h2>
+      <div class="skills">
+        <div class="skill-group">
+          <h3>Languages</h3>
+          <ul class="tags"><li>Python</li><li>R</li><li>SQL</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Libraries &amp; Methods</h3>
+          <ul class="tags"><li>pandas</li><li>scikit-learn</li><li>tidyverse</li><li>ggplot2</li><li>DoubleML</li><li>grf (causal forest)</li><li>mlr3</li><li>ranger</li><li>Gradient boosting</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Visualization &amp; GIS</h3>
+          <ul class="tags"><li>Tableau</li><li>ArcGIS StoryMaps</li><li>Excel</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Data &amp; Tools</h3>
+          <ul class="tags"><li>Git &amp; GitHub</li><li>MySQL</li><li>PostgreSQL</li><li>Stored procedures</li><li>RStudio</li><li>Spyder</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Healthcare Systems</h3>
+          <ul class="tags"><li>Epic Beaker</li><li>Cerner (Novius)</li><li>Wellsky</li><li>Sunquest</li><li>HIPAA compliance</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="proj-h">
+      <h2 id="proj-h">Projects</h2>
+      <div class="projects">
+        <article class="project">
+          <h3>What Drove Medicare Part D Spending, 2019–2023? (Capstone)</h3>
+          <p class="stack">R · DoubleML · grf · LMDI decomposition · Tableau</p>
+          <p>Tested whether high-cost drugs drove Part D's 54% spending growth ($178B to $275B) using CMS Spending by Drug data. Used double machine learning and a causal forest to show that competition, not cost tier, explained price growth: single-source drugs raised real prices about 6–8 percentage points a year faster than comparable multi-source drugs.</p>
+          <div class="links">
+            <a href="https://public.tableau.com/app/profile/charles.oteng/viz/WhatDroveMedicarePartDSpending2019-2023/Story1" target="_blank" rel="noopener">Tableau story</a>
+          </div>
+        </article>
+        <article class="project">
+          <h3>Geographic Inequalities in Medicare Physician Reimbursement</h3>
+          <p class="stack">Python · Gradient boosting regression · ArcGIS</p>
+          <p>Modeled geographic variation in Medicare physician reimbursement with a gradient boosting regression model and mapped regional disparities in an interactive ArcGIS StoryMap.</p>
+          <div class="links">
+            <a href="https://storymaps.arcgis.com/stories/a68018dab8e34d1b9a373fef657b212b" target="_blank" rel="noopener">StoryMap</a>
+            <a href="https://github.com/CharlesOteng/CMS-Geographical-Gradient-Boosting-Regression-model-" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+        <article class="project">
+          <h3>DC Cancer Dashboard</h3>
+          <p class="stack">Tableau</p>
+          <p>Interactive dashboard analyzing cancer trends and disparities across Washington, DC.</p>
+          <div class="links">
+            <a href="https://public.tableau.com/app/profile/charles.oteng/viz/DCcancerfinalDashboard/Dashboard1" target="_blank" rel="noopener">Dashboard</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="exp-h">
+      <h2 id="exp-h">Professional Experience</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Medical Laboratory Technologist</h3>
+          <span class="when">Sep 2023 – Present</span>
+        </div>
+        <p class="where">Howard University Hospital · Washington, DC</p>
+        <ul>
+          <li>Extract and analyze laboratory data from the Novius database using SQL, building queries and datasets for recurring reporting and process improvement.</li>
+          <li>Build reports and dashboards in Wellsky to monitor blood product usage trends for a Level 1 trauma center, applying statistical evaluation to support data quality and decisions.</li>
+          <li>Partner with clinicians and administrators to maintain data integrity and HIPAA-compliant documentation in laboratory information workflows.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Medical Laboratory Technologist</h3>
+          <span class="when">Jul 2022 – Sep 2023</span>
+        </div>
+        <p class="where">Sentara Northern Virginia Medical Center · Virginia</p>
+        <ul>
+          <li>Managed test ordering, quality control and result reporting in Epic Beaker, monitoring KPIs to keep data accurate and consistent.</li>
+          <li>Used statistical analysis in Excel to identify trends and benchmark fetal-maternal bleed percentages.</li>
+          <li>Trained staff and wrote user documentation for chemistry and transfusion workflows, standardizing Epic LIS procedures.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="more-h">
+      <h2 id="more-h">Certifications &amp; Presentations</h2>
+      <div class="two-col">
+        <ul class="plain">
+          <li>MLS(ASCP)<sup>CM</sup>, American Society for Clinical Pathology</li>
+        </ul>
+        <ul class="plain">
+          <li>Capstone presentation: <em>What Drove Medicare Part D Spending, 2019–2023?</em> Howard University, December 2026</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Charles Oteng · <a href="./">Back to home</a></p>
+  </footer>
+
+</body>
+</html>
