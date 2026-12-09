@@ -49,6 +49,13 @@
     .topnav { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; }
     .topnav a { color: #C9D4EA; }
     .topnav a:hover, .topnav a[aria-current="page"] { color: #fff; text-decoration: none; }
+    .topnav a.cta { color: #fff; background: var(--accent); padding: 2px 12px; border-radius: 999px; }
+    .actions { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 15px; }
+    .btn:hover { text-decoration: none; opacity: .92; }
+    .btn.primary { background: var(--navy); color: #fff; }
+    .btn.ghost { border: 1px solid var(--navy); color: var(--navy); background: transparent; }
+    .btn svg { width: 16px; height: 16px; fill: currentColor; }
 
     /* Header */
     header.hero {
@@ -129,9 +136,35 @@
       .when { white-space: normal; }
     }
     @media print {
-      body { background: #fff; }
-      .topbar, footer, .no-print { display: none; }
-      section { box-shadow: none; border: 1px solid var(--line); break-inside: avoid; }
+      @page { size: Letter; margin: 0.45in 0.5in; }
+      body { background: #fff; font-size: 10pt; line-height: 1.35; }
+      .topbar, footer, .no-print { display: none !important; }
+      header.hero { padding: 0 0 6px; }
+      .hero h1 { font-size: 24pt; margin: 0 0 2px; }
+      .hero .role { font-size: 11pt; margin: 0 0 6px; }
+      .contact { gap: 4px 14px; }
+      .contact a { border: 0; padding: 0; font-size: 9.5pt; background: none; }
+      .contact svg { width: 11px; height: 11px; }
+      main { padding: 0; }
+      section { box-shadow: none; border: 0; border-radius: 0; padding: 0; margin-top: 10px; }
+      h2 { font-size: 11.5pt; margin: 0 0 5px; padding-bottom: 3px; border-bottom: 1.5px solid var(--line); }
+      h2::before { width: 7px; height: 7px; }
+      .summary p { font-size: 10pt; }
+      .entry { padding: 4px 0; border-bottom: 0; break-inside: avoid; }
+      .entry h3, .project h3 { font-size: 10.5pt; }
+      .when { font-size: 9pt; }
+      .where { margin: 0 0 2px; font-size: 9.5pt; }
+      .entry ul { margin: 2px 0 0; padding-left: 16px; }
+      .entry li, .plain li { margin: 1px 0; }
+      .skills { grid-template-columns: 1fr 1fr; gap: 4px 20px; }
+      .skill-group h3 { font-size: 8pt; margin: 0 0 2px; }
+      .tags { gap: 3px; }
+      .tags li { font-size: 8.5pt; padding: 0 6px; }
+      .projects { gap: 6px; }
+      .project { padding: 6px 10px; border-radius: 6px; break-inside: avoid; }
+      .project .stack { font-size: 8.5pt; margin: 0 0 2px; }
+      .project p { margin: 0 0 3px; }
+      .links a { font-size: 8.5pt; padding: 1px 7px; border-radius: 4px; }
       a { color: var(--ink); }
     }
   </style>
@@ -143,10 +176,11 @@
       <a class="brand" href="./">Charles Oteng</a>
       <nav class="topnav" aria-label="Site">
         <a href="./">Home</a>
-        <a href="resume.html" aria-current="page">Resume</a>
+        <a href="statistics.html">Statistics</a>
+        <a href="machine_learning.html">Machine Learning</a>
+        <a href="social_justice.html">Social Justice</a>
         <a href="story.html">Data Story</a>
-        <a href="#projects">Projects</a>
-        <a href="mailto:coteng7@outlook.com">Contact</a>
+        <a href="resume.html" aria-current="page" class="cta">Resume</a>
       </nav>
     </div>
   </div>
@@ -161,13 +195,19 @@
       <li><a href="https://www.linkedin.com/in/charlesa-oteng" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21h-4V9z"/></svg>
         LinkedIn</a></li>
-      <li><a href="https://github.com/CharlesOteng" target="_blank" rel="noopener">
+      <li><a href="https://github.com/charlesaoteng7-source" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>
         GitHub</a></li>
       <li><a href="https://public.tableau.com/app/profile/charles.oteng" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 2h2v4h4v2h-4v4h-2V8H7V6h4V2zm-6 9h1.5v2.5H9V15H6.5v2.5H5V15H2.5v-1.5H5V11zm12 0h1.5v2.5H21V15h-2.5v2.5H17V15h-2.5v-1.5H17V11zm-6 5h2v2.5h2.5v1.5H13V22h-2v-2H8.5v-1.5H11V16z"/></svg>
         Tableau Public</a></li>
     </ul>
+    <div class="actions no-print">
+      <a class="btn primary" href="resume.pdf" download>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4L11 12.2V3zM4 18h16v2H4v-2z"/></svg>
+        Download PDF</a>
+      <a class="btn ghost" href="./">Back to portfolio</a>
+    </div>
   </header>
 
   <main>
@@ -233,7 +273,9 @@
           <p class="stack">R · DoubleML · grf · LMDI decomposition · Tableau</p>
           <p>Tested whether high-cost drugs drove Part D's 54% spending growth ($178B to $275B) using CMS Spending by Drug data. Used double machine learning and a causal forest to show that competition, not cost tier, explained price growth: single-source drugs raised real prices about 6–8 percentage points a year faster than comparable multi-source drugs.</p>
           <div class="links">
-            <a href="https://public.tableau.com/app/profile/charles.oteng/viz/WhatDroveMedicarePartDSpending2019-2023/Story1" target="_blank" rel="noopener">Tableau story</a>
+            <a href="story.html">Interactive story</a>
+            <a href="https://github.com/charlesaoteng7-source/PartD-Capstone-EDA" target="_blank" rel="noopener">Code</a>
+            <a href="machine_learning.html">Models</a>
           </div>
         </article>
         <article class="project">
@@ -299,7 +341,7 @@
   </main>
 
   <footer>
-    <p>© 2026 Charles Oteng · <a href="./">Back to home</a></p>
+    <p>© 2026 Charles Oteng · <a href="./">Back to portfolio</a> · <a href="resume.pdf" download>Download PDF</a></p>
   </footer>
 
 </body>

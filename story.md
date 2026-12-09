@@ -3,7 +3,6 @@ layout: default
 title: What Drove Medicare Part D Spending?
 ---
 
-[← Home](./) · [Resume](resume.html)
 
 # Competition, Not Cost: What Really Drove Medicare Part D Spending, 2019–2023
 
@@ -36,6 +35,5 @@ Medicare Part D gross drug spending rose 54% between 2019 and 2023, from $178 bi
 * **Cost groups:** drugs grouped by 2019 spending per beneficiary and kept in that group through 2023. High-cost = 95th to under 99th percentile; low-cost = bottom 25%.
 * **Single-source:** exactly one manufacturer with Part D spending in 2019.
 * **Methods:** LMDI decomposition of spending growth; double machine learning (DoubleML) and a causal forest (grf) to estimate the effect of single-source status on real price growth.
-* **Code:** [Exploratory analysis and diagnostics (R Markdown)](https://github.com/charlesaoteng7-source)
+* **Analysis:** [Statistics](statistics.html) · [Machine Learning](machine_learning.html) · [Code repository](https://github.com/charlesaoteng7-source/PartD-Capstone-EDA)
 
-[← Back to home](./)
