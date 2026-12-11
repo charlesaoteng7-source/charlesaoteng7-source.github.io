@@ -9,8 +9,8 @@ title: Machine Learning
 *Feature engineering, model training, and evaluation in R Markdown*
 
 <p>
-  <a class="btn teal" href="PartD_Modeling.html">View the full report →</a>
-  <a class="btn" href="https://github.com/charlesaoteng7-source/PartD-Capstone-EDA/blob/main/PartD_Modeling.Rmd">R Markdown source (.Rmd)</a>
+  <a class="btn" href="PartD_Modeling.html">View the full report →</a>
+  <a class="btn plain" href="https://github.com/charlesaoteng7-source/PartD-Capstone-EDA/blob/main/PartD_Modeling.Rmd">R Markdown source (.Rmd)</a>
 </p>
 
 ## Question

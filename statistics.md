@@ -9,8 +9,8 @@ title: Statistics
 *Exploratory data analysis, hypothesis testing, and pre-modeling diagnostics in R Markdown*
 
 <p>
-  <a class="btn blue" href="PartD_EDA.html">View the full report →</a>
-  <a class="btn" href="https://github.com/charlesaoteng7-source/PartD-Capstone-EDA/blob/main/PartD_EDA.Rmd">R Markdown source (.Rmd)</a>
+  <a class="btn" href="PartD_EDA.html">View the full report →</a>
+  <a class="btn plain" href="https://github.com/charlesaoteng7-source/PartD-Capstone-EDA/blob/main/PartD_EDA.Rmd">R Markdown source (.Rmd)</a>
 </p>
 
 ## Question

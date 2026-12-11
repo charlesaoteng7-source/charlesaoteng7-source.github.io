@@ -15,18 +15,46 @@ Medicare Part D gross drug spending rose 54% between 2019 and 2023, from $178 bi
 * **Move through the story:** click the caption boxes across the top of the dashboard, or use the arrows on either side, to step from one scene to the next.
 * **Hover** over any bar, point or line to see the exact values in a tooltip.
 * **Click a mark or legend item** to highlight it; click it again (or an empty area) to clear the highlight.
-* **Reset or expand:** use the toolbar at the bottom to undo your changes, or the full-screen button for a larger view. On a small screen, [open the dashboard on Tableau Public](https://public.tableau.com/app/profile/charles.oteng/viz/WhatDroveMedicarePartDSpending2019-2023/Story1).
+* **Reset or expand:** use the toolbar at the bottom to undo your changes, or the full-screen button for a larger view. On a small screen the story shrinks to fit; use the button below it to open it full screen on Tableau Public.
 
-<div style="position:relative; width:100%; max-width:1400px; margin:24px auto;">
-  <iframe
-    src="https://public.tableau.com/views/WhatDroveMedicarePartDSpending2019-2023/Story1?:showVizHome=no&:embed=true&:toolbar=yes&:display_count=no&:language=en-US"
-    title="Interactive Tableau story: What Drove Medicare Part D Spending, 2019–2023"
-    width="100%"
-    height="900"
-    style="border:0; display:block;"
-    allowfullscreen>
-  </iframe>
+<style>
+  /* Let the story use more width than the text column, then shrink it to fit smaller screens */
+  .viz-bleed { position:relative; left:50%; transform:translateX(-50%);
+               width:min(calc(100vw - 32px), 1400px); margin:28px 0; overflow:hidden;
+               border:1px solid #000000; background:#FAF9F6; }
+  #viz-scaler { transform-origin:0 0; }
+  #viz-scaler iframe { border:0; display:block; }
+</style>
+
+<div class="viz-bleed" id="viz-box">
+  <div id="viz-scaler">
+    <iframe id="viz-frame"
+      src="https://public.tableau.com/views/WhatDroveMedicarePartDSpending2019-2023/Story1?:showVizHome=no&:embed=y&:toolbar=yes&:display_count=no&:device=desktop&:language=en-US"
+      title="Interactive Tableau story: What Drove Medicare Part D Spending, 2019–2023"
+      allowfullscreen></iframe>
+  </div>
 </div>
+
+<script>
+  (function () {
+    // The story's full size in Tableau (Story pane > Size). Change these two numbers if yours differs.
+    var VIZ_W = 1400, VIZ_H = 920;
+    var box = document.getElementById("viz-box");
+    var scaler = document.getElementById("viz-scaler");
+    var frame = document.getElementById("viz-frame");
+    frame.width = VIZ_W; frame.height = VIZ_H;
+    scaler.style.width = VIZ_W + "px"; scaler.style.height = VIZ_H + "px";
+    function fit() {
+      var scale = Math.min(1, box.clientWidth / VIZ_W);
+      scaler.style.transform = "scale(" + scale + ")";
+      box.style.height = Math.ceil(VIZ_H * scale) + "px";
+    }
+    window.addEventListener("resize", fit);
+    fit();
+  })();
+</script>
+
+<p><a class="btn" href="https://public.tableau.com/app/profile/charles.oteng/viz/WhatDroveMedicarePartDSpending2019-2023/Story1" target="_blank" rel="noopener">Open full screen on Tableau Public</a></p>
 
 ## Data and Methods
 
