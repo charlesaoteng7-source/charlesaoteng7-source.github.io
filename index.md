@@ -33,7 +33,7 @@ layout: default
 
 ## About Me
 
-I am a data scientist completing an M.S. in Applied Data Science and Analytics, with 6+ years of experience as a Medical Laboratory Scientist turning clinical and operational data into decisions. I work in Python, R, SQL, and Tableau, and I have applied these skills to Medicare and Medicaid analysis, public health visualization, and geospatial analysis. My goal is to practice applied data science in the medical field to advance the shared goal of better human health.
+I am a data scientist with an M.S. in Applied Data Science and Analytics, with 6+ years of experience as a Medical Laboratory Scientist turning clinical and operational data into decisions. I work in Python, R, SQL, and Tableau, and I have applied these skills to Medicare and Medicaid analysis, public health visualization, and geospatial analysis. My goal is to practice applied data science in the medical field to advance the shared goal of better human health.
 
 ## Capstone Portfolio: What Drove Medicare Part D Spending, 2019–2023?
 
