@@ -20,7 +20,7 @@ Medicare Part D gross drug spending rose 54% between 2019 and 2023, from $178 bi
 <style>
   /* Let the story use more width than the text column, then shrink it to fit smaller screens */
   .viz-bleed { position:relative; left:50%; transform:translateX(-50%);
-               width:min(calc(100vw - 32px), 1400px); margin:28px 0; overflow:hidden;
+               margin:28px 0; overflow:hidden;
                border:1px solid #000000; background:#FAF9F6; }
   #viz-scaler { transform-origin:0 0; }
   #viz-scaler iframe { border:0; display:block; }
@@ -38,15 +38,18 @@ Medicare Part D gross drug spending rose 54% between 2019 and 2023, from $178 bi
 <script>
   (function () {
     // The story's full size in Tableau (Story pane > Size). Change these two numbers if yours differs.
-    var VIZ_W = 1400, VIZ_H = 920;
+    var VIZ_W = 1400, VIZ_H = 957;  // story is 1400 x 930, plus the Tableau toolbar
     var box = document.getElementById("viz-box");
     var scaler = document.getElementById("viz-scaler");
     var frame = document.getElementById("viz-frame");
     frame.width = VIZ_W; frame.height = VIZ_H;
     scaler.style.width = VIZ_W + "px"; scaler.style.height = VIZ_H + "px";
     function fit() {
-      var scale = Math.min(1, box.clientWidth / VIZ_W);
+      // Shrink to fit both the page width and the height of the window
+      var avail = Math.min(window.innerWidth - 32, 1400);
+      var scale = Math.min(1, avail / VIZ_W, (window.innerHeight - 40) / VIZ_H);
       scaler.style.transform = "scale(" + scale + ")";
+      box.style.width = Math.floor(VIZ_W * scale) + "px";
       box.style.height = Math.ceil(VIZ_H * scale) + "px";
     }
     window.addEventListener("resize", fit);
